@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using BarberCRM.Data;
+using BarberCRM.Models;
 using BarberCRM.Models.ViewModels;
 
 namespace BarberCRM.Controllers

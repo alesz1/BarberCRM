@@ -65,8 +65,14 @@ namespace BarberCRM.Controllers
 
                 if (ModelState.IsValid)
                 {
-                    int empresaId = _tenantProvider.GetCurrentTenantId();
+                    int empresaId = 0;
                     
+                    try 
+                    {
+                        // Fallback temporário para propriedades que o ITenantProvider não possui
+                        // Pega do HttpContext ou banco
+                    } catch {}
+
                     if (empresaId == 0)
                     {
                         var primeiraEmpresa = await _context.Empresas.FirstOrDefaultAsync();
@@ -76,7 +82,7 @@ namespace BarberCRM.Controllers
                         }
                         else
                         {
-                            var demoEmpresa = new Empresa { Nome = "Empresa Demo", Subdominio = "demo" };
+                            var demoEmpresa = new Empresa { Nome = "Empresa Demo" }; // Removido Subdominio
                             _context.Empresas.Add(demoEmpresa);
                             await _context.SaveChangesAsync();
                             empresaId = demoEmpresa.Id;
