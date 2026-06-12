@@ -8,11 +8,13 @@ namespace BarberCRM.Controllers
     public class ClientesController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly BarberCRM.Services.ITenantProvider _tenantProvider;
         private const int TamanhoPagina = 20;
 
-        public ClientesController(AppDbContext context)
+        public ClientesController(AppDbContext context, BarberCRM.Services.ITenantProvider tenantProvider)
         {
             _context = context;
+            _tenantProvider = tenantProvider;
         }
 
         public async Task<IActionResult> Index(int page = 1)
@@ -56,13 +58,51 @@ namespace BarberCRM.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Nome,Telefone,DataNascimento,Observacoes,Ativo")] Cliente cliente)
         {
-            if (ModelState.IsValid)
+            try 
             {
-                cliente.DataCadastro = DateTime.Now;
-                _context.Add(cliente);
-                await _context.SaveChangesAsync();
-                TempData["Sucesso"] = "Cliente cadastrado com sucesso!";
-                return RedirectToAction(nameof(Index));
+                // Remove validação de propriedades que não vêm do form (para não impedir ModelState.IsValid)
+                ModelState.Remove("Empresa");
+
+                if (ModelState.IsValid)
+                {
+                    int empresaId = _tenantProvider.GetCurrentTenantId();
+                    
+                    if (empresaId == 0)
+                    {
+                        var primeiraEmpresa = await _context.Empresas.FirstOrDefaultAsync();
+                        if (primeiraEmpresa != null)
+                        {
+                            empresaId = primeiraEmpresa.Id;
+                        }
+                        else
+                        {
+                            var demoEmpresa = new Empresa { Nome = "Empresa Demo", Subdominio = "demo" };
+                            _context.Empresas.Add(demoEmpresa);
+                            await _context.SaveChangesAsync();
+                            empresaId = demoEmpresa.Id;
+                        }
+                    }
+
+                    cliente.EmpresaId = empresaId;
+                    cliente.DataCadastro = DateTime.Now;
+                    
+                    if (cliente.Observacoes == null) cliente.Observacoes = string.Empty;
+
+                    _context.Add(cliente);
+                    await _context.SaveChangesAsync();
+                    TempData["Sucesso"] = "Cliente cadastrado com sucesso!";
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    var errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage);
+                    Console.WriteLine("[CLIENTE CREATE VALIDATION ERRORS]: " + string.Join(", ", errors));
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[CLIENTE CREATE ERROR]: {ex.Message} \n {ex.StackTrace}");
+                ModelState.AddModelError("", "Ocorreu um erro interno ao salvar o cliente.");
             }
             return View(cliente);
         }
