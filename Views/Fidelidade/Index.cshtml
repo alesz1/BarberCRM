@@ -1,0 +1,200 @@
+@model IEnumerable<BarberCRM.Models.ViewModels.RankingFidelidadeViewModel>
+@{
+    ViewData["Title"] = "Programa de Fidelidade";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+    <h1 class="h2 text-white">Ranking de Fidelidade</h1>
+    <button class="btn btn-outline-warning">
+        <i class="fa-solid fa-award me-1"></i> Configurar Regras e Prêmios
+    </button>
+</div>
+
+<!-- Highlight Top 3 -->
+<div class="row g-4 mb-5">
+    <div class="col-12 col-md-4 order-md-2">
+        <!-- 1st Place -->
+        <div class="card bg-gradient border-warning border-2 h-100" style="background: linear-gradient(145deg, #1f2937, #111827);">
+            <div class="card-body text-center position-relative pt-5">
+                <div class="position-absolute top-0 start-50 translate-middle">
+                    <i class="fa-solid fa-trophy text-warning" style="font-size: 3rem; filter: drop-shadow(0 0 10px rgba(255,215,0,0.5));"></i>
+                </div>
+                <h4 class="text-white mt-2">João Silva</h4>
+                <div class="badge vip-diamante mb-3 px-3 py-2 fs-6">Diamante</div>
+                <h2 class="text-warning fw-bold mb-0">1.250 <span class="fs-6 text-muted fw-normal">pts</span></h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4 order-md-1">
+        <!-- 2nd Place -->
+        <div class="card bg-gradient border-secondary h-100 mt-md-4" style="background: linear-gradient(145deg, #1f2937, #111827);">
+            <div class="card-body text-center position-relative pt-4">
+                <div class="position-absolute top-0 start-50 translate-middle">
+                    <i class="fa-solid fa-medal text-secondary" style="font-size: 2.5rem;"></i>
+                </div>
+                <h5 class="text-white mt-2">Carlos Souza</h5>
+                <div class="badge vip-ouro mb-3">Ouro</div>
+                <h3 class="text-white fw-bold mb-0">980 <span class="fs-6 text-muted fw-normal">pts</span></h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4 order-md-3">
+        <!-- 3rd Place -->
+        <div class="card bg-gradient border-danger h-100 mt-md-4" style="background: linear-gradient(145deg, #1f2937, #111827); border-color: #cd7f32 !important;">
+            <div class="card-body text-center position-relative pt-4">
+                <div class="position-absolute top-0 start-50 translate-middle">
+                    <i class="fa-solid fa-medal" style="font-size: 2.5rem; color: #cd7f32;"></i>
+                </div>
+                <h5 class="text-white mt-2">Rafael Mendes</h5>
+                <div class="badge vip-ouro mb-3">Ouro</div>
+                <h3 class="text-white fw-bold mb-0">850 <span class="fs-6 text-muted fw-normal">pts</span></h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header py-3">
+        <h5 class="mb-0 text-white">Ranking Geral</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead class="table-dark bg-transparent">
+                    <tr>
+                        <th class="text-center" style="width: 80px;">Posição</th>
+                        <th>Cliente</th>
+                        <th>Nível VIP</th>
+                        <th>Pontos Atuais</th>
+                        <th>Progresso Prox. Nível</th>
+                        <th class="text-end">Histórico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        int pos = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center fw-bold text-muted">#@pos</td>
+                                <td>
+                                    <div class="fw-bold text-white">@item.NomeCliente</div>
+                                </td>
+                                <td>
+                                    <span class="badge vip-@(item.NivelVip?.ToLower() ?? "bronze")">
+                                        <i class="fa-solid fa-crown me-1"></i> @(item.NivelVip ?? "Bronze")
+                                    </span>
+                                </td>
+                                <td><span class="text-white fw-bold">@item.Pontos</span> pts</td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress flex-grow-1" style="height: 6px; background-color: #1f2937;">
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: @(item.PercentualProximoNivel)%;"></div>
+                                        </div>
+                                        <span class="ms-2 text-muted small">@(item.PercentualProximoNivel)%</span>
+                                    </div>
+                                </td>
+                                <td class="text-end">
+                                    <button class="btn btn-sm btn-outline-light rounded-circle" title="Ver Histórico">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            pos++;
+                        }
+                    }
+                    else
+                    {
+                        <!-- Dados Simulados caso Model esteja vazio -->
+                        <tr>
+                            <td class="text-center fw-bold text-warning">#1</td>
+                            <td class="fw-bold text-white">João Silva</td>
+                            <td><span class="badge vip-diamante"><i class="fa-solid fa-gem me-1"></i> Diamante</span></td>
+                            <td><span class="text-white fw-bold">1250</span> pts</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1" style="height: 6px; background-color: #1f2937;">
+                                        <div class="progress-bar bg-info" role="progressbar" style="width: 100%;"></div>
+                                    </div>
+                                    <span class="ms-2 text-muted small">Max</span>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light rounded-circle"><i class="fa-solid fa-clock-rotate-left"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold text-secondary">#2</td>
+                            <td class="fw-bold text-white">Carlos Souza</td>
+                            <td><span class="badge vip-ouro"><i class="fa-solid fa-crown me-1"></i> Ouro</span></td>
+                            <td><span class="text-white fw-bold">980</span> pts</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1" style="height: 6px; background-color: #1f2937;">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 98%;"></div>
+                                    </div>
+                                    <span class="ms-2 text-muted small">98%</span>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light rounded-circle"><i class="fa-solid fa-clock-rotate-left"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold" style="color: #cd7f32;">#3</td>
+                            <td class="fw-bold text-white">Rafael Mendes</td>
+                            <td><span class="badge vip-ouro"><i class="fa-solid fa-crown me-1"></i> Ouro</span></td>
+                            <td><span class="text-white fw-bold">850</span> pts</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1" style="height: 6px; background-color: #1f2937;">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 85%;"></div>
+                                    </div>
+                                    <span class="ms-2 text-muted small">85%</span>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light rounded-circle"><i class="fa-solid fa-clock-rotate-left"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold text-muted">#4</td>
+                            <td class="fw-bold text-white">Pedro Almeida</td>
+                            <td><span class="badge vip-prata"><i class="fa-solid fa-medal me-1"></i> Prata</span></td>
+                            <td><span class="text-white fw-bold">420</span> pts</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1" style="height: 6px; background-color: #1f2937;">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 84%;"></div>
+                                    </div>
+                                    <span class="ms-2 text-muted small">84%</span>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light rounded-circle"><i class="fa-solid fa-clock-rotate-left"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold text-muted">#5</td>
+                            <td class="fw-bold text-white">Lucas Fernandes</td>
+                            <td><span class="badge vip-bronze"><i class="fa-solid fa-star me-1"></i> Bronze</span></td>
+                            <td><span class="text-white fw-bold">150</span> pts</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="progress flex-grow-1" style="height: 6px; background-color: #1f2937;">
+                                        <div class="progress-bar bg-primary" role="progressbar" style="width: 50%;"></div>
+                                    </div>
+                                    <span class="ms-2 text-muted small">50%</span>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light rounded-circle"><i class="fa-solid fa-clock-rotate-left"></i></button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

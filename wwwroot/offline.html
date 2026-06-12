@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sem Conexão - BarberCRM</title>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #e5e7eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        h1 { color: #3b82f6; }
+        .icon { width: 120px; height: 120px; opacity: 0.5; margin-bottom: 20px; }
+        .btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        .btn:hover { background-color: #2563eb; }
+    </style>
+</head>
+<body>
+    <img src="/icon-192.png" alt="BarberCRM Logo" class="icon" />
+    <h1>Você está Offline</h1>
+    <p>Parece que sua barbearia perdeu a conexão com a internet.</p>
+    <p>O aplicativo voltará a funcionar assim que a conexão for reestabelecida.</p>
+    <button class="btn" onclick="window.location.reload()">Tentar Novamente</button>
+</body>
+</html>

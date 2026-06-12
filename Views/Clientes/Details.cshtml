@@ -1,0 +1,175 @@
+@model Cliente
+@{
+    ViewData["Title"] = Model.Nome;
+
+    var diasSemCortar = Model.UltimoCorte.HasValue
+        ? (int)(DateTime.Now - Model.UltimoCorte.Value).TotalDays
+        : (int)(DateTime.Now - Model.DataCadastro).TotalDays;
+
+    var badgeClass = diasSemCortar < 15 ? "green" :
+                     diasSemCortar < 30 ? "yellow" :
+                     diasSemCortar < 45 ? "orange" : "red";
+}
+
+<!-- Client Info Header -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="detail-card">
+            <div class="d-flex align-items-center mb-4">
+                <div class="metric-icon blue me-3">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div>
+                    <h4 class="mb-0">@Model.Nome</h4>
+                    <small class="text-muted">Cliente desde @Model.DataCadastro.ToString("dd/MM/yyyy")</small>
+                </div>
+                <div class="ms-auto">
+                    @if (Model.Ativo)
+                    {
+                        <span class="badge-status badge-ativo">Ativo</span>
+                    }
+                    else
+                    {
+                        <span class="badge-status badge-inativo">Inativo</span>
+                    }
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="detail-label">Telefone / WhatsApp</div>
+                    <div class="detail-value">
+                        <i class="bi bi-whatsapp text-success me-1"></i>
+                        @Model.Telefone
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="detail-label">Data de Nascimento</div>
+                    <div class="detail-value">
+                        @(Model.DataNascimento?.ToString("dd/MM/yyyy") ?? "Não informado")
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="detail-label">Observações</div>
+                    <div class="detail-value">
+                        @(string.IsNullOrEmpty(Model.Observacoes) ? "Nenhuma observação" : Model.Observacoes)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="col-lg-4">
+        <div class="row g-3">
+            <div class="col-6">
+                <div class="metric-card">
+                    <div class="metric-icon purple" style="width:36px;height:36px;font-size:1rem;">
+                        <i class="bi bi-scissors"></i>
+                    </div>
+                    <div class="metric-value" style="font-size:1.4rem;">@Model.TotalCortes</div>
+                    <div class="metric-label">Total Cortes</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="metric-card">
+                    <div class="metric-icon gold" style="width:36px;height:36px;font-size:1rem;">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <div class="metric-value" style="font-size:1.4rem;">R$ @Model.TotalGasto.ToString("N2")</div>
+                    <div class="metric-label">Total Gasto</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="metric-card">
+                    <div class="metric-icon @(badgeClass == "green" ? "green" : badgeClass == "yellow" ? "teal" : "red")"
+                         style="width:36px;height:36px;font-size:1rem;">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <div class="metric-value" style="font-size:1.4rem;">@diasSemCortar</div>
+                    <div class="metric-label">Dias sem Cortar</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="metric-card">
+                    <div class="metric-icon green" style="width:36px;height:36px;font-size:1rem;">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <div class="metric-value" style="font-size:1.4rem;">
+                        @(Model.UltimoCorte?.ToString("dd/MM") ?? "—")
+                    </div>
+                    <div class="metric-label">Último Corte</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- WhatsApp Alert -->
+@if (diasSemCortar > 15)
+{
+    <div class="alert alert-warning d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <strong>Atenção!</strong> Este cliente está há <strong>@diasSemCortar dias</strong> sem cortar.
+        </div>
+        <a href="https://wa.me/55@(Model.Telefone?.Replace("(", "").Replace(")", "").Replace("-", "").Replace(" ", ""))?text=Olá @Model.Nome! Notamos que faz um tempo desde o seu último corte. Que tal agendar um horário?"
+           target="_blank" class="btn btn-whatsapp btn-sm">
+            <i class="bi bi-whatsapp me-1"></i> Enviar WhatsApp
+        </a>
+    </div>
+}
+
+<!-- Action Buttons -->
+<div class="d-flex gap-2 mb-4">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+        <i class="bi bi-pencil me-1"></i> Editar
+    </a>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Voltar
+    </a>
+</div>
+
+<!-- Cut History -->
+<div class="table-container">
+    <div class="table-header">
+        <i class="bi bi-scissors me-2"></i>Histórico de Cortes
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Serviço</th>
+                <th>Barbeiro</th>
+                <th>Valor</th>
+                <th>Observações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Cortes != null && Model.Cortes.Any())
+            {
+                @foreach (var corte in Model.Cortes.OrderByDescending(c => c.DataCorte))
+                {
+                    <tr>
+                        <td>@corte.DataCorte.ToString("dd/MM/yyyy")</td>
+                        <td>@corte.Servico</td>
+                        <td>@corte.Barbeiro</td>
+                        <td>R$ @corte.ValorPago.ToString("N2")</td>
+                        <td>@(string.IsNullOrEmpty(corte.Observacoes) ? "—" : corte.Observacoes)</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <i class="bi bi-scissors d-block"></i>
+                            <p>Nenhum corte registrado para este cliente</p>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

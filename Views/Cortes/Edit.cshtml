@@ -1,0 +1,99 @@
+@model Corte
+@{
+    ViewData["Title"] = "Editar Corte";
+    var servicos = ViewBag.ServicosLista as IEnumerable<Servico> ?? Enumerable.Empty<Servico>();
+    var servicosPrecos = servicos.ToDictionary(s => s.Id, s => s.Preco);
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+        <div class="form-card">
+            <div class="d-flex align-items-center mb-4">
+                <div class="metric-icon purple me-3">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+                <div>
+                    <h4 class="mb-0">Editar Corte</h4>
+                    <small class="text-muted">Atualize os dados do corte</small>
+                </div>
+            </div>
+
+            <form asp-action="Edit" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="ClienteId" class="form-label">Cliente *</label>
+                    <select asp-for="ClienteId" asp-items="@(ViewBag.Clientes as SelectList)"
+                            class="form-select" required>
+                        <option value="">Selecione o cliente...</option>
+                    </select>
+                    <span asp-validation-for="ClienteId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DataCorte" class="form-label">Data do Corte *</label>
+                    <input asp-for="DataCorte" class="form-control" type="date" required />
+                    <span asp-validation-for="DataCorte" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ServicoId" class="form-label">Serviço</label>
+                    <select asp-for="ServicoId" asp-items="@(ViewBag.Servicos as SelectList)" class="form-select" id="ServicoId">
+                        <option value="">Selecione o serviço...</option>
+                    </select>
+                    <span asp-validation-for="ServicoId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ValorPago" class="form-label">Valor Pago (R$) *</label>
+                    <input asp-for="ValorPago" class="form-control" type="number" step="0.01" min="0"
+                           id="ValorPago" placeholder="0,00" required />
+                    <span asp-validation-for="ValorPago" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="BarbeiroId" class="form-label">Barbeiro</label>
+                    <select asp-for="BarbeiroId" asp-items="@(ViewBag.Barbeiros as SelectList)"
+                            class="form-select">
+                        <option value="">Selecione o barbeiro...</option>
+                    </select>
+                    <span asp-validation-for="BarbeiroId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Observacoes" class="form-label">Observações</label>
+                    <textarea asp-for="Observacoes" class="form-control" rows="3"
+                              placeholder="Observações sobre o corte..."></textarea>
+                    <span asp-validation-for="Observacoes" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fa-solid fa-check me-1"></i> Salvar
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fa-solid fa-xmark me-1"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const precos = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(servicosPrecos));
+            const servicoSelect = document.getElementById('ServicoId');
+            const valorInput = document.getElementById('ValorPago');
+            if (!servicoSelect || !valorInput) return;
+            servicoSelect.addEventListener('change', function () {
+                const preco = precos[this.value];
+                if (preco !== undefined) valorInput.value = preco;
+            });
+        })();
+    </script>
+}

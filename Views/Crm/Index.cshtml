@@ -1,0 +1,106 @@
+@model IEnumerable<BarberCRM.Models.ViewModels.CrmRiscoViewModel>
+@{
+    ViewData["Title"] = "CRM Inteligente - Risco de Evasão";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+    <h1 class="h2 text-white">CRM Inteligente</h1>
+    <p class="text-muted mb-0">Prevenção de Evasão e Retenção de Clientes</p>
+</div>
+
+<div class="card">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-white">Análise de Risco de Evasão</h5>
+        <div class="input-group" style="width: 250px;">
+            <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="Buscar cliente...">
+            <button class="btn btn-outline-secondary" type="button"><i class="fa-solid fa-search"></i></button>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead class="table-dark bg-transparent">
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Nível VIP</th>
+                        <th>Frequência Média</th>
+                        <th>Dias Sem Cortar</th>
+                        <th>Prob. Retorno</th>
+                        <th>Status</th>
+                        <th class="text-end">Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center rounded-circle me-3" style="width: 40px; height: 40px; font-weight: bold;">
+                                            @(item.NomeCliente?.Substring(0, 1) ?? "C")
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-white">@item.NomeCliente</div>
+                                            <div class="text-muted small">@item.Telefone</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge vip-@(item.NivelVip?.ToLower() ?? "bronze")">
+                                        <i class="fa-solid fa-crown me-1"></i> @(item.NivelVip ?? "Bronze")
+                                    </span>
+                                </td>
+                                <td>@item.FrequenciaMediaDias dias</td>
+                                <td>
+                                    <span class="@(item.DiasSemCortar > item.FrequenciaMediaDias * 1.5 ? "text-danger fw-bold" : "")">
+                                        @item.DiasSemCortar dias
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 8px; width: 100px; background-color: #1f2937;">
+                                        @{
+                                            var pct = item.ProbabilidadeRetorno;
+                                            var bg = pct > 70 ? "bg-success" : (pct > 40 ? "bg-warning" : "bg-danger");
+                                        }
+                                        <div class="progress-bar @bg" role="progressbar" style="width: @pct%;" aria-valuenow="@pct" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                    <small class="text-muted mt-1 d-block">@pct%</small>
+                                </td>
+                                <td>
+                                    @{
+                                        var statusClass = item.StatusRisco switch
+                                        {
+                                            "Verde" => "risco-verde",
+                                            "Amarelo" => "risco-amarelo",
+                                            "Novo" => "risco-amarelo",
+                                            _ => "risco-vermelho"
+                                        };
+                                    }
+                                    <span class="badge @statusClass">
+                                        @item.StatusRisco
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <a href="@item.LinkWhatsApp" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-whatsapp">
+                                        <i class="fa-brands fa-whatsapp"></i> Contatar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-users-slash fs-1 mb-3 d-block text-secondary"></i>
+                                Nenhum cliente encontrado na análise de risco.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,111 @@
+@model IEnumerable<BarberCRM.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Gestão de Clientes";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+    <h1 class="h2 text-white">Gestão de Clientes</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fa-solid fa-user-plus me-1"></i> Novo Cliente
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-white">Todos os Clientes</h5>
+        <div class="input-group" style="width: 300px;">
+            <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="Buscar por nome ou telefone...">
+            <button class="btn btn-outline-secondary" type="button"><i class="fa-solid fa-search"></i></button>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table align-middle table-hover">
+                <thead class="table-dark bg-transparent">
+                    <tr>
+                        <th>Nome</th>
+                        <th>Contato</th>
+                        <th>Nível VIP</th>
+                        <th>Score</th>
+                        <th>Pontos</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle bg-dark border border-secondary text-white d-flex align-items-center justify-content-center rounded-circle me-3" style="width: 40px; height: 40px; font-weight: bold;">
+                                            @(item.Nome?.Substring(0, 1) ?? "C")
+                                        </div>
+                                        <div class="fw-bold text-white">@Html.DisplayFor(modelItem => item.Nome)</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="text-white">@Html.DisplayFor(modelItem => item.Telefone)</div>
+                                    <div class="text-muted small">-</div>
+                                </td>
+                                <td>
+                                    <!-- Exemplo de como poderia ser renderizado dinamicamente -->
+                                    <span class="badge vip-@(item.NivelVip.ToLower())"><i class="fa-solid fa-star me-1"></i> @item.NivelVip</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-bold text-@(item.ScoreComercial >= 70 ? "success" : item.ScoreComercial >= 40 ? "warning" : "danger")">
+                                            @item.ScoreComercial <i class="fa-solid fa-star small"></i>
+                                        </span>
+                                        <span class="small text-muted">@item.ClassificacaoScore</span>
+                                    </div>
+                                </td>
+                                <td><span class="text-white fw-bold">@item.PontosFidelidade</span> <span class="text-muted small">pts</span></td>
+                                <td class="text-end">
+                                    <div class="btn-group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-light" title="Editar"><i class="fa-solid fa-pen"></i></a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" title="Detalhes"><i class="fa-solid fa-circle-info"></i></a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Excluir"><i class="fa-solid fa-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-users-slash fs-1 mb-3 d-block text-secondary"></i>
+                                Nenhum cliente cadastrado.
+                                <div class="mt-3">
+                                    <a asp-action="Create" class="btn btn-primary btn-sm">
+                                        <i class="fa-solid fa-user-plus me-1"></i> Cadastrar primeiro cliente
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (ViewBag.TotalPages > 1)
+        {
+            <div class="card-footer py-3 d-flex justify-content-center bg-transparent border-top border-secondary">
+                <nav aria-label="Navegação de clientes">
+                    <ul class="pagination pagination-sm mb-0">
+                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                        {
+                            <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                                <a class="page-link bg-dark border-secondary text-white" asp-action="Index" asp-route-page="@i">@i</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            </div>
+        }
+    </div>
+</div>

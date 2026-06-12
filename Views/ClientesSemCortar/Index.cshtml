@@ -1,0 +1,92 @@
+@model ClientesSemCortarListViewModel
+@{
+    ViewData["Title"] = "Clientes sem Cortar";
+}
+
+<!-- Filter Tabs -->
+<div class="filter-tabs">
+    <a href="?dias=15"
+       class="filter-tab @(Model.FiltroAtual == 15 ? "active" : "")">
+        <i class="bi bi-clock"></i>
+        15 dias
+        <span class="count-badge">@Model.TotalClientes15Dias</span>
+    </a>
+    <a href="?dias=30"
+       class="filter-tab @(Model.FiltroAtual == 30 ? "active" : "")">
+        <i class="bi bi-clock-history"></i>
+        30 dias
+        <span class="count-badge">@Model.TotalClientes30Dias</span>
+    </a>
+    <a href="?dias=45"
+       class="filter-tab @(Model.FiltroAtual == 45 ? "active" : "")">
+        <i class="bi bi-alarm"></i>
+        45 dias
+        <span class="count-badge">@Model.TotalClientes45Dias</span>
+    </a>
+    <a href="?dias=60"
+       class="filter-tab @(Model.FiltroAtual == 60 ? "active" : "")">
+        <i class="bi bi-exclamation-triangle"></i>
+        60+ dias
+        <span class="count-badge">@Model.TotalClientes60Dias</span>
+    </a>
+</div>
+
+<!-- Clients Table -->
+<div class="table-container">
+    <div class="table-header">
+        <i class="bi bi-clock-history me-2"></i>
+        Clientes sem cortar há @Model.FiltroAtual+ dias
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>WhatsApp</th>
+                <th>Último Corte</th>
+                <th>Dias sem Cortar</th>
+                <th>Total Cortes</th>
+                <th>Total Gasto</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Clientes != null && Model.Clientes.Any())
+            {
+                @foreach (var item in Model.Clientes)
+                {
+                    var badgeClass = item.DiasSemCortar < 30 ? "yellow" :
+                                    item.DiasSemCortar < 45 ? "orange" : "red";
+                    <tr>
+                        <td><strong>@item.Nome</strong></td>
+                        <td>@item.Telefone</td>
+                        <td>@(item.UltimoCorte?.ToString("dd/MM/yyyy") ?? "Nunca")</td>
+                        <td>
+                            <span class="badge-dias @badgeClass">
+                                @item.DiasSemCortar dias
+                            </span>
+                        </td>
+                        <td>@item.TotalCortes</td>
+                        <td>R$ @item.TotalGasto.ToString("N2")</td>
+                        <td>
+                            <a href="@item.LinkWhatsApp" target="_blank"
+                               class="btn btn-whatsapp btn-action" title="Enviar WhatsApp">
+                                <i class="bi bi-whatsapp me-1"></i> WhatsApp
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <i class="bi bi-emoji-smile d-block"></i>
+                            <p>Nenhum cliente encontrado neste período</p>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

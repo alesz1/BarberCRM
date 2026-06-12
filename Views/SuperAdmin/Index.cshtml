@@ -1,0 +1,105 @@
+@{
+    ViewData["Title"] = "Dashboard SuperAdmin";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+    <h1 class="h2 text-white">Dashboard SuperAdmin</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <button type="button" class="btn btn-sm btn-outline-primary">
+            <i class="fa-solid fa-download"></i> Exportar Dados
+        </button>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12 col-md-4">
+        <div class="card bg-dark border-secondary h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Total de Empresas (Tenants)</h6>
+                <h2 class="card-title text-white mb-0">124</h2>
+                <div class="mt-2 text-success small">
+                    <i class="fa-solid fa-arrow-trend-up"></i> +12% este mês
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-md-4">
+        <div class="card bg-dark border-secondary h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Total MRR</h6>
+                <h2 class="card-title text-white mb-0">R$ 15.420,00</h2>
+                <div class="mt-2 text-success small">
+                    <i class="fa-solid fa-arrow-trend-up"></i> +8% este mês
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-md-4">
+        <div class="card bg-dark border-secondary h-100">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 text-muted">Usuários Ativos</h6>
+                <h2 class="card-title text-white mb-0">892</h2>
+                <div class="mt-2 text-success small">
+                    <i class="fa-solid fa-arrow-trend-up"></i> +5% este mês
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="text-white mb-3">Empresas Registradas</h4>
+<div class="card bg-dark border-secondary">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Empresa (Tenant)</th>
+                        <th>Plano</th>
+                        <th>Status</th>
+                        <th>Data de Registro</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#001</td>
+                        <td><strong>Barbearia do João</strong><br><small class="text-muted">joao@barbearia.com</small></td>
+                        <td><span class="badge bg-primary">Pro</span></td>
+                        <td><span class="badge bg-success">Ativo</span></td>
+                        <td>10/05/2023</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-light"><i class="fa-solid fa-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-ban"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#002</td>
+                        <td><strong>Cortes & Cia</strong><br><small class="text-muted">contato@cortesecia.com</small></td>
+                        <td><span class="badge bg-secondary">Basic</span></td>
+                        <td><span class="badge bg-success">Ativo</span></td>
+                        <td>12/05/2023</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-light"><i class="fa-solid fa-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-ban"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#003</td>
+                        <td><strong>Estilo VIP</strong><br><small class="text-muted">vip@estilo.com</small></td>
+                        <td><span class="badge bg-warning text-dark">Premium</span></td>
+                        <td><span class="badge bg-danger">Inativo</span></td>
+                        <td>15/05/2023</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-light"><i class="fa-solid fa-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-success"><i class="fa-solid fa-check"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

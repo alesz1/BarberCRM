@@ -1,0 +1,226 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BarberCRM SaaS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0b0f19">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <!-- Sidebar -->
+                <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                    <div class="position-sticky pt-3">
+                        <div class="px-3 mb-4 mt-2">
+                            <h4 class="text-white fw-bold"><i class="fa-solid fa-scissors text-primary me-2"></i>BarberCRM</h4>
+                            <span class="badge bg-primary rounded-pill">SaaS Edition</span>
+                        </div>
+                        
+                        <ul class="nav flex-column mb-auto px-2">
+                            @if (User.IsInRole("SuperAdmin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "SuperAdmin" ? "active" : "")" asp-area="" asp-controller="SuperAdmin" asp-action="Index">
+                                        <i class="fa-solid fa-shield-halved"></i> Dashboard SuperAdmin
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">
+                                        <i class="fa-solid fa-chart-pie"></i> Dashboard Executivo
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Crm" ? "active" : "")" asp-area="" asp-controller="Crm" asp-action="Index">
+                                        <i class="fa-solid fa-brain"></i> CRM Inteligente
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Fidelidade" ? "active" : "")" asp-area="" asp-controller="Fidelidade" asp-action="Index">
+                                        <i class="fa-solid fa-crown"></i> Fidelidade
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Campanhas" ? "active" : "")" asp-area="" asp-controller="Campanhas" asp-action="Index">
+                                        <i class="fa-solid fa-bullhorn"></i> Campanhas
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "ClientesSemCortar" ? "active" : "")" asp-area="" asp-controller="ClientesSemCortar" asp-action="Index">
+                                        <i class="fa-solid fa-user-clock"></i> Sem Cortar
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Clientes" ? "active" : "")" asp-area="" asp-controller="Clientes" asp-action="Index">
+                                        <i class="fa-solid fa-users"></i> Clientes
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Cortes" ? "active" : "")" asp-area="" asp-controller="Cortes" asp-action="Index">
+                                        <i class="fa-solid fa-calendar-check"></i> Cortes
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Relatorios" ? "active" : "")" asp-area="" asp-controller="Relatorios" asp-action="Index">
+                                        <i class="fa-solid fa-file-invoice-dollar"></i> Relatórios
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                        
+                        <hr class="border-secondary mx-3">
+                        
+                        <ul class="nav flex-column px-2 mb-3">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">
+                                    <i class="fa-solid fa-gear"></i> Configurações
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            }
+
+            <!-- Main Content -->
+            <main class="@(SignInManager.IsSignedIn(User) ? "col-md-9 ms-sm-auto col-lg-10" : "col-12") px-md-4 pb-5">
+                <!-- Top Navbar -->
+                <header class="navbar navbar-expand-lg mb-4 py-3 sticky-top">
+                    <div class="container-fluid">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".sidebar" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                            
+                            <div class="d-flex ms-auto align-items-center">
+                                <button id="btnInstallPwa" class="btn btn-outline-info me-3" style="display: none; padding: 4px 10px; font-size: 0.85rem;">
+                                    <i class="bi bi-download"></i> Instalar App
+                                </button>
+                                <button id="btnSubscribePush" class="btn btn-outline-warning me-3" style="padding: 4px 10px; font-size: 0.85rem;">
+                                    <i class="bi bi-bell"></i>
+                                </button>
+                                <div class="dropdown">
+                                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <img src="https://ui-avatars.com/api/?name=@(User.Identity?.Name ?? "User")&background=3b82f6&color=fff" alt="" width="32" height="32" class="rounded-circle me-2">
+                                        <strong>@(User.Identity?.Name ?? "Usuário")</strong>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end text-small shadow" aria-labelledby="dropdownUser1">
+                                        <li><a class="dropdown-item" href="#">Perfil</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <form class="form-inline" asp-controller="Account" asp-action="Logout" method="post">
+                                                <button type="submit" class="dropdown-item text-danger"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </header>
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        // Registrar Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').then(reg => {
+                    console.log('SW Registrado: ', reg.scope);
+                }).catch(err => {
+                    console.log('SW Falhou: ', err);
+                });
+            });
+        }
+
+        // PWA Installation Logic
+        let deferredPrompt;
+        const btnInstall = document.getElementById('btnInstallPwa');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if(btnInstall) btnInstall.style.display = 'inline-block';
+        });
+
+        if(btnInstall) {
+            btnInstall.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    if (outcome === 'accepted') {
+                        btnInstall.style.display = 'none';
+                    }
+                    deferredPrompt = null;
+                }
+            });
+        }
+
+        // Push Subscription Logic
+        const publicVapidKey = 'BLpP_YQhU8j-G-b4Z5O3Qy-78A7Zc1hIeI8D0r4mE7C9s9G_K9M_e8a2E-q3Y2O9_eA_s9Q8W_p1E9C_M8H_q8I';
+        
+        function urlBase64ToUint8Array(base64String) {
+            const padding = '='.repeat((4 - base64String.length % 4) % 4);
+            const base64 = (base64String + padding).replace(/\-/g, '+').replace(/_/g, '/');
+            const rawData = window.atob(base64);
+            const outputArray = new Uint8Array(rawData.length);
+            for (let i = 0; i < rawData.length; ++i) {
+                outputArray[i] = rawData.charCodeAt(i);
+            }
+            return outputArray;
+        }
+
+        const btnPush = document.getElementById('btnSubscribePush');
+        if(btnPush) {
+            btnPush.addEventListener('click', async () => {
+                if ('serviceWorker' in navigator && 'PushManager' in window) {
+                    const reg = await navigator.serviceWorker.ready;
+                    let permission = await Notification.requestPermission();
+                    if (permission === 'granted') {
+                        const subscription = await reg.pushManager.subscribe({
+                            userVisibleOnly: true,
+                            applicationServerKey: urlBase64ToUint8Array(publicVapidKey)
+                        });
+
+                        await fetch('/api/Push/subscribe', {
+                            method: 'POST',
+                            body: JSON.stringify(subscription),
+                            headers: { 'Content-Type': 'application/json' }
+                        });
+
+                        alert('Notificações ativadas com sucesso!');
+                        btnPush.style.display = 'none';
+                    }
+                }
+            });
+            if(Notification.permission === 'granted') {
+                btnPush.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

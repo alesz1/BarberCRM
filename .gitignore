@@ -1,0 +1,6 @@
+bin/ 
+obj/ 
+publish/ 
+*.db 
+appsettings.Development.json 
+.vs/ 

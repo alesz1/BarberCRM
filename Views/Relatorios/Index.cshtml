@@ -1,0 +1,257 @@
+@model RelatorioViewModel
+@{
+    ViewData["Title"] = "Relatórios";
+}
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+    <!-- Faturamento por Mês -->
+    <div class="col-lg-6">
+        <div class="chart-card">
+            <h5><i class="bi bi-bar-chart-line me-2"></i>Faturamento por Mês</h5>
+            <canvas id="chartFaturamento" height="280"></canvas>
+        </div>
+    </div>
+
+    <!-- Cortes por Mês -->
+    <div class="col-lg-6">
+        <div class="chart-card">
+            <h5><i class="bi bi-graph-up me-2"></i>Cortes por Mês</h5>
+            <canvas id="chartCortes" height="280"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Tables Row -->
+<div class="row g-4">
+    <!-- Clientes Mais Fiéis -->
+    <div class="col-lg-4">
+        <div class="table-container">
+            <div class="table-header">
+                🏆 Clientes Mais Fiéis
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Total Cortes</th>
+                        <th>Total Gasto</th>
+                        <th>Último Corte</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.ClientesMaisFieis != null && Model.ClientesMaisFieis.Any())
+                    {
+                        @foreach (var cliente in Model.ClientesMaisFieis)
+                        {
+                            <tr>
+                                <td><strong>@cliente.Nome</strong></td>
+                                <td>@cliente.TotalCortes</td>
+                                <td>R$ @cliente.TotalGasto.ToString("N2")</td>
+                                <td>@(cliente.UltimoCorte?.ToString("dd/MM/yyyy") ?? "—")</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">Nenhum dado disponível</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Clientes que Mais Gastaram -->
+    <div class="col-lg-4">
+        <div class="table-container">
+            <div class="table-header">
+                💰 Clientes que Mais Gastaram
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Total Gasto</th>
+                        <th>Total Cortes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.ClientesMaisGastaram != null && Model.ClientesMaisGastaram.Any())
+                    {
+                        @foreach (var cliente in Model.ClientesMaisGastaram)
+                        {
+                            <tr>
+                                <td><strong>@cliente.Nome</strong></td>
+                                <td>R$ @cliente.TotalGasto.ToString("N2")</td>
+                                <td>@cliente.TotalCortes</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-3">Nenhum dado disponível</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Clientes Inativos -->
+    <div class="col-lg-4">
+        <div class="table-container">
+            <div class="table-header">
+                ⚠️ Clientes Inativos
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Telefone</th>
+                        <th>Último Corte</th>
+                        <th>Dias sem Cortar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.ClientesInativos != null && Model.ClientesInativos.Any())
+                    {
+                        @foreach (var cliente in Model.ClientesInativos)
+                        {
+                            var badgeClass = cliente.DiasSemCortar < 30 ? "yellow" :
+                                             cliente.DiasSemCortar < 45 ? "orange" : "red";
+                            <tr>
+                                <td><strong>@cliente.Nome</strong></td>
+                                <td>@cliente.Telefone</td>
+                                <td>@(cliente.UltimoCorte?.ToString("dd/MM/yyyy") ?? "Nunca")</td>
+                                <td>
+                                    <span class="badge-dias @badgeClass">
+                                        @cliente.DiasSemCortar dias
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">Nenhum dado disponível</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Data from C# model
+            var faturamentoData = @Html.Raw(Json.Serialize(Model.FaturamentoPorMes));
+            var cortesData = @Html.Raw(Json.Serialize(Model.CortesPorMes));
+
+            // Faturamento Chart (Bar)
+            var ctxFaturamento = document.getElementById('chartFaturamento').getContext('2d');
+            new Chart(ctxFaturamento, {
+                type: 'bar',
+                data: {
+                    labels: faturamentoData.map(function (item) { return item.mes; }),
+                    datasets: [{
+                        label: 'Faturamento (R$)',
+                        data: faturamentoData.map(function (item) { return item.valor; }),
+                        backgroundColor: 'rgba(247, 151, 30, 0.8)',
+                        borderColor: 'rgba(247, 151, 30, 1)',
+                        borderWidth: 2,
+                        borderRadius: 8,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return 'R$ ' + context.parsed.y.toFixed(2);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function (value) {
+                                    return 'R$ ' + value.toFixed(0);
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0,0,0,0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Cortes Chart (Line)
+            var ctxCortes = document.getElementById('chartCortes').getContext('2d');
+            new Chart(ctxCortes, {
+                type: 'line',
+                data: {
+                    labels: cortesData.map(function (item) { return item.mes; }),
+                    datasets: [{
+                        label: 'Cortes',
+                        data: cortesData.map(function (item) { return item.quantidade; }),
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            },
+                            grid: {
+                                color: 'rgba(0,0,0,0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

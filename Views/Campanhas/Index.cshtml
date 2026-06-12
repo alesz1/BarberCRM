@@ -1,0 +1,143 @@
+@{
+    ViewData["Title"] = "Campanhas Inteligentes";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+    <div>
+        <h1 class="h2 text-white">Automação de Campanhas</h1>
+        <p class="text-muted mb-0">Engaje seus clientes no momento certo</p>
+    </div>
+    <button class="btn btn-primary">
+        <i class="fa-solid fa-plus me-1"></i> Nova Campanha
+    </button>
+</div>
+
+<div class="row g-4">
+    <!-- Campaign 1: 15 Dias -->
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border-primary">
+            <div class="card-header d-flex justify-content-between align-items-center pb-0 border-0 pt-3">
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary">Ativa</span>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" checked>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="fa-solid fa-clock-rotate-left fa-2x text-primary mb-2"></i>
+                    <h5 class="card-title text-white fs-5 text-none-uppercase mb-1" style="text-transform: none;">Lembrete 15 Dias</h5>
+                    <p class="card-text text-muted small">Envia uma mensagem para clientes que não cortam há 15 dias.</p>
+                </div>
+                
+                <div class="bg-dark p-3 rounded mb-3 border border-secondary">
+                    <small class="text-muted d-block mb-1">Mensagem Padrão:</small>
+                    <p class="mb-0 text-light text-sm fst-italic">"Fala {Nome}! Já faz 15 dias do seu último corte. Que tal agendar para dar aquele trato no visual?"</p>
+                </div>
+                
+                <div class="d-flex justify-content-between text-muted text-sm mt-auto">
+                    <span><i class="fa-solid fa-paper-plane me-1"></i> 142 Enviadas</span>
+                    <span class="text-success"><i class="fa-solid fa-arrow-pointer me-1"></i> 34% Conversão</span>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top border-secondary">
+                <button class="btn btn-sm btn-outline-light w-100">Editar Campanha</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campaign 2: 30 Dias (Recuperação) -->
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border-danger">
+            <div class="card-header d-flex justify-content-between align-items-center pb-0 border-0 pt-3">
+                <span class="badge bg-danger bg-opacity-10 text-danger border border-danger">Ativa</span>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" checked>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="fa-solid fa-triangle-exclamation fa-2x text-danger mb-2"></i>
+                    <h5 class="card-title text-white fs-5 mb-1" style="text-transform: none;">Recuperação 30+ Dias</h5>
+                    <p class="card-text text-muted small">Recuperação de clientes com alto risco de evasão.</p>
+                </div>
+                
+                <div class="bg-dark p-3 rounded mb-3 border border-secondary">
+                    <small class="text-muted d-block mb-1">Mensagem Padrão:</small>
+                    <p class="mb-0 text-light text-sm fst-italic">"Oi {Nome}, sumiu hein! Preparamos um desconto especial de 10% para o seu próximo corte. Vamos agendar?"</p>
+                </div>
+                
+                <div class="d-flex justify-content-between text-muted text-sm mt-auto">
+                    <span><i class="fa-solid fa-paper-plane me-1"></i> 89 Enviadas</span>
+                    <span class="text-warning"><i class="fa-solid fa-arrow-pointer me-1"></i> 15% Conversão</span>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top border-secondary">
+                <button class="btn btn-sm btn-outline-light w-100">Editar Campanha</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campaign 3: Aniversariantes -->
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border-info">
+            <div class="card-header d-flex justify-content-between align-items-center pb-0 border-0 pt-3">
+                <span class="badge bg-info bg-opacity-10 text-info border border-info">Ativa</span>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" checked>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="fa-solid fa-cake-candles fa-2x text-info mb-2"></i>
+                    <h5 class="card-title text-white fs-5 mb-1" style="text-transform: none;">Aniversariantes do Mês</h5>
+                    <p class="card-text text-muted small">Felicitações e presente para aniversariantes.</p>
+                </div>
+                
+                <div class="bg-dark p-3 rounded mb-3 border border-secondary">
+                    <small class="text-muted d-block mb-1">Mensagem Padrão:</small>
+                    <p class="mb-0 text-light text-sm fst-italic">"Parabéns {Nome}! Para celebrar seu aniversário, o acabamento da barba é por nossa conta nesse mês!"</p>
+                </div>
+                
+                <div class="d-flex justify-content-between text-muted text-sm mt-auto">
+                    <span><i class="fa-solid fa-gift me-1"></i> 24 Enviadas (Mês)</span>
+                    <span class="text-success"><i class="fa-solid fa-arrow-pointer me-1"></i> 68% Conversão</span>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top border-secondary">
+                <button class="btn btn-sm btn-outline-light w-100">Editar Campanha</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campaign 4: VIPs -->
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border-warning">
+            <div class="card-header d-flex justify-content-between align-items-center pb-0 border-0 pt-3">
+                <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary">Inativa</span>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch">
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="fa-solid fa-gem fa-2x text-warning mb-2"></i>
+                    <h5 class="card-title text-white fs-5 mb-1" style="text-transform: none;">Exclusivo VIPs</h5>
+                    <p class="card-text text-muted small">Promoções antecipadas para clientes Ouro e Diamante.</p>
+                </div>
+                
+                <div class="bg-dark p-3 rounded mb-3 border border-secondary">
+                    <small class="text-muted d-block mb-1">Mensagem Padrão:</small>
+                    <p class="mb-0 text-light text-sm fst-italic">"{Nome}, como nosso cliente VIP, você tem prioridade na nossa agenda para os feriados. Agende agora!"</p>
+                </div>
+                
+                <div class="d-flex justify-content-between text-muted text-sm mt-auto">
+                    <span><i class="fa-solid fa-paper-plane me-1"></i> 0 Enviadas</span>
+                    <span><i class="fa-solid fa-arrow-pointer me-1"></i> --</span>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top border-secondary">
+                <button class="btn btn-sm btn-outline-light w-100">Editar Campanha</button>
+            </div>
+        </div>
+    </div>
+</div>
